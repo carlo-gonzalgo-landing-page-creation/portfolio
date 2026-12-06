@@ -16,6 +16,7 @@
 <meta property="og:image:alt" content="Kalasag Autoworks logo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Kalasag Autoworks (sample business)","description":"Paint protection film installation. Fictional sample business for design demonstration.","image":"https://res.cloudinary.com/u6w8tqkq/image/upload/e_trim/w_860/c_pad,w_1200,h_630,b_rgb:1a191c/f_jpg,q_auto/v1796387159/Kalasag_Autoworks_Shield_Logo.png","telephone":"0917 000 0000","email":"hello@kalasag.example","address":{"@type":"PostalAddress","addressLocality":"Alabang, Muntinlupa City","addressCountry":"PH"},"openingHours":["Mo-Fr 09:00-18:00","Sa 09:00-16:00"],"priceRange":"₱₱₱"}</script>
+<link rel="preload" as="image" href="https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_2000/v1796387177/kalasag-v2/skyway.jpg" imagesrcset="https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_640/v1796387177/kalasag-v2/skyway.jpg 640w, https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_960/v1796387177/kalasag-v2/skyway.jpg 960w, https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_1280/v1796387177/kalasag-v2/skyway.jpg 1280w, https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_1600/v1796387177/kalasag-v2/skyway.jpg 1600w, https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_2000/v1796387177/kalasag-v2/skyway.jpg 2000w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -127,7 +128,6 @@ p{color:var(--mu)}
 .cmp .two{grid-template-columns:.85fr 1.15fr}
 .slider{position:relative;aspect-ratio:4/3;overflow:hidden;user-select:none;-webkit-user-select:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%);touch-action:pan-y}
 .slider img{position:absolute;inset:0;pointer-events:none}
-.dull{filter:saturate(.35) contrast(.8) brightness(.88) sepia(.25)}
 .specks{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 30%,#fffa 0 3px,#0000 4px),radial-gradient(circle at 42% 64%,#fff9 0 4px,#0000 5px),radial-gradient(circle at 63% 38%,#fffa 0 2px,#0000 3px),radial-gradient(circle at 30% 78%,#fff8 0 3px,#0000 4px),radial-gradient(circle at 8% 60%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 52% 48%,#fff8 0 2px,#0000 3px),radial-gradient(circle at 24% 52%,#fff9 0 3px,#0000 4px),radial-gradient(circle at 72% 70%,#fff7 0 2px,#0000 3px)}
 .tl-c{position:absolute;inset:0;clip-path:inset(0 0 0 var(--v,50%))}
 .slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:4}
@@ -411,6 +411,17 @@ footer ul a{text-decoration:none;transition:color .2s}footer ul a:hover{color:va
 }
 @media(max-width:360px){.brand img{height:25px}.nav .btn{padding:0 12px}.w{padding:0 14px}.tabs button{padding:0 10px;font-size:8.5px}}
 @media(hover:none){.btn:hover,.tile:hover,.rc:hover,.fq details:hover{transform:none}}
+/* Gloss / satin on phones and tablets: heading, then the hood photo with its buttons right under it */
+@media(max-width:900px){
+ .fin .two{gap:0}
+ .fin .two>div:last-child{display:contents}
+ .fin .two>div:last-child>.kick,.fin #ft,.fin .two>div:last-child>p{order:0}
+ .fin #ft{margin-bottom:0}
+ .fin .two>div:last-child>p{margin-bottom:24px}
+ .fin .split{order:1}
+ .fin .seg{order:2;margin:14px 0 18px}
+ .fin .fdesc{order:3}
+}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .hero .bg img,.streaks i,.hero h1 .wd>span,.hero .lead,.hero .cta,.hero .kick,.specs,.hero .slash i,.disc span::before,.scan,.status.on i,.lst li,.pfig .ph img.in,.pane-in,.fdesc .pane,.fq details[open] p{animation:none!important}
@@ -434,7 +445,7 @@ footer ul a{text-decoration:none;transition:color .2s}footer ul a:hover{color:va
 
 <main id="main">
 <section class="hero" id="top">
- <div class="bg"><img data-n="skyway" data-w="2000" alt="Dark sports coupe on a night expressway with teal and orange light trails" width="2000" height="1125" fetchpriority="high"></div>
+ <div class="bg"><img data-n="skyway" data-w="2000" src="https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_2000/v1796387177/kalasag-v2/skyway.jpg" srcset="https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_640/v1796387177/kalasag-v2/skyway.jpg 640w, https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_960/v1796387177/kalasag-v2/skyway.jpg 960w, https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_1280/v1796387177/kalasag-v2/skyway.jpg 1280w, https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_1600/v1796387177/kalasag-v2/skyway.jpg 1600w, https://res.cloudinary.com/u6w8tqkq/image/upload/e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/f_auto,q_auto,w_2000/v1796387177/kalasag-v2/skyway.jpg 2000w" sizes="100vw" alt="Dark sports coupe on a night expressway with teal and orange light trails" width="2000" height="1125" fetchpriority="high"></div>
  <div class="streaks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div class="w">
   <span class="kick">Sustain the best look for your paint</span>
@@ -458,13 +469,13 @@ footer ul a{text-decoration:none;transition:color .2s}footer ul a:hover{color:va
   </div>
   <div class="rv-in d1">
    <div class="slider" id="sl">
-    <img class="dull" data-k="hero" alt="" width="1600" height="1200" loading="lazy"><div class="specks"></div>
+    <img class="dull" data-n="unprot" data-w="1600" alt="" width="1600" height="1200" loading="lazy">
     <div class="tl-c" id="tc"><img data-k="hero" alt="" width="1600" height="1200" loading="lazy"></div>
     <span class="lab l">Unprotected</span><span class="lab r">With film</span>
     <div class="bar" id="bar"></div>
     <input type="range" min="0" max="100" value="50" aria-label="Compare unprotected paint and film-protected paint">
    </div>
-   <p class="note">Illustration of a dull, chipped finish on an orange coupe. Real results vary by car.</p>
+   <p class="note">Illustration: the same coupe with faded, swirled and chipped paint, as unprotected paint ages. Real results vary by car.</p>
   </div>
  </div>
 </section>
@@ -637,6 +648,13 @@ footer ul a{text-decoration:none;transition:color .2s}footer ul a:hover{color:va
  /* ===== IMAGES (Cloudinary). If one fails, a built-in drawing shows instead. ===== */
  function ph(){var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#232126"/><path d="M0 150H320M0 120H320" stroke="#2fb5a8" stroke-opacity=".2"/><path d="M36 128Q44 104 92 98L126 76Q170 64 212 76L248 98Q284 104 290 124V134H36Z" fill="#000" fill-opacity=".45" stroke="#2fb5a8" stroke-width="2"/><circle cx="96" cy="134" r="16" fill="#000" stroke="#2fb5a8" stroke-width="2"/><circle cx="234" cy="134" r="16" fill="#000" stroke="#2fb5a8" stroke-width="2"/></svg>';return "data:image/svg+xml,"+encodeURIComponent(s)}
  var P=ph();
+ /* Responsive photos: each screen downloads a copy sized for it, not the largest one. */
+ function set(i,u){if(i.hasAttribute("srcset"))return;var oe=i.onerror;i.onerror=function(){i.removeAttribute("srcset");i.removeAttribute("sizes");if(oe)oe.call(i)};
+  var m=/f_auto,q_auto,w_(\d+)/.exec(u);if(m){var mx=+m[1],ws=[480,800,1200,1600,2000].filter(function(w){return w<mx});ws.push(mx);
+  var r=i.getBoundingClientRect().width;i.sizes=r>0?Math.ceil(r)+"px":"100vw";
+  i.srcset=ws.map(function(w){return u.replace(/f_auto,q_auto,w_\d+/,"f_auto,q_auto,w_"+w)+" "+w+"w"}).join(", ")}
+  i.src=u}
+
  var C="https://res.cloudinary.com/u6w8tqkq/image/upload/",V={hero:"1796387204/ppf-demo/kalasag-hero.jpg",pickup:"1796387205/ppf-demo/kalasag-pickup.jpg",install:"1796387206/ppf-demo/kalasag-install.jpg",satin:"1796387207/ppf-demo/kalasag-satin.jpg",suv:"1796387208/ppf-demo/kalasag-suv.jpg"};
  function U(k,w){return C+"f_auto,q_auto,w_"+(w||1600)+"/v"+V[k]}
  /* New AI stand-in photos on the u6w8tqkq account. Blur regions hide AI-made badges and plate text. */
@@ -644,10 +662,11 @@ footer ul a{text-decoration:none;transition:color .2s}footer ul a:hover{color:va
   skyway:["e_blur_region:1500,x_1080,y_965,w_70,h_60/e_blur_region:2000,x_1035,y_1070,w_115,h_100/","v1796387177/kalasag-v2/skyway.jpg"],
   split:["","v1796387178/kalasag-v2/split-hood.jpg"],
   chips:["","v1796387175/kalasag-v2/chips.jpg"],
-  liner:["","v1796387176/kalasag-v2/liner.jpg"]};
+  liner:["","v1796387176/kalasag-v2/liner.jpg"],
+  unprot:["","v1796517345/kalasag-v2/hero-unprotected.jpg"]};
  function NU(k,w){var n=N[k];return R+n[0]+"f_auto,q_auto,w_"+(w||1400)+"/"+n[1]}
  function src(i){return i.dataset.k?U(i.dataset.k,i.dataset.w):NU(i.dataset.n,i.dataset.w)}
- D.querySelectorAll("img[data-k],img[data-n]").forEach(function(i){i.onerror=function(){i.onerror=null;i.src=P};i.src=src(i)});
+ D.querySelectorAll("img[data-k],img[data-n]").forEach(function(i){i.onerror=function(){i.onerror=null;i.src=P};set(i,src(i))});
 
  /* ===== NAV ===== */
  var nav=D.getElementById("nav"),mn=D.getElementById("menu"),bg=D.querySelector(".burger"),prog=D.querySelector(".prog"),totop=D.getElementById("totop");

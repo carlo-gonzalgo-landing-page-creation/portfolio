@@ -16,6 +16,7 @@
 <meta property="og:image:alt" content="VOLTAGE PPF Studio logo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"VOLTAGE PPF Studio (sample business)","description":"Paint protection film installation. Fictional sample business for design demonstration.","image":"https://res.cloudinary.com/u6w8tqkq/image/upload/e_trim/w_900/c_pad,w_1200,h_630,b_rgb:050505/f_jpg,q_auto/v1796387160/Voltage_PPF_Studio_Logo.png","telephone":"0917 000 0000","address":{"@type":"PostalAddress","addressLocality":"Bonifacio Global City, Taguig","addressCountry":"PH"},"openingHours":"Mo-Sa 09:00-18:00"}</script>
+<link rel="preload" as="image" href="https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_2000/v1796387183/voltage-v2/bolt-studio.jpg" imagesrcset="https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_640/v1796387183/voltage-v2/bolt-studio.jpg 640w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_960/v1796387183/voltage-v2/bolt-studio.jpg 960w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_1280/v1796387183/voltage-v2/bolt-studio.jpg 1280w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_1600/v1796387183/voltage-v2/bolt-studio.jpg 1600w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_2000/v1796387183/voltage-v2/bolt-studio.jpg 2000w" imagesizes="(max-width:960px) 100vw, 54vw" fetchpriority="high">
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@500;800;900&display=swap" rel="stylesheet">
@@ -212,6 +213,11 @@ p{color:var(--mu)}
 .view .wheel{fill:#000;stroke:#5a5a5a;stroke-width:3}
 .view .rim{fill:none;stroke:#777;stroke-width:3}
 .view .gnd{stroke:#333;stroke-width:2;stroke-dasharray:6 8}
+.view .ol{fill:none;stroke:#6a6a6a;stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.view .ln{fill:none;stroke:#000;stroke-opacity:.55;stroke-width:1.4;stroke-linecap:round;pointer-events:none}
+.view .lamp{fill:#dfe9d8;opacity:.75}.view .lamp.r{fill:#ff3b30;opacity:.6}
+.view .spk{stroke:#555;stroke-width:3;stroke-linecap:round}
+.view .body{stroke-width:1.4}
 .view .lit{fill:#39ff142e;stroke:var(--ng);filter:drop-shadow(0 0 6px #39ff1488);stroke-dasharray:10 6;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-16}}
 .view .cap{position:absolute;left:20px;top:18px;font:700 10.5px var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
@@ -426,6 +432,47 @@ footer .bot a{color:var(--wh);text-underline-offset:4px}footer .bot a:hover{colo
 }
 @media(max-width:360px){.brand img{height:26px}.top .btn{padding:8px 10px}.topr{gap:6px}}
 @media(hover:none){.btn:hover{transform:none;box-shadow:none}}
+/* Desktop: sections sized to the screen height so nothing gets cut off */
+@media(min-width:961px){
+ h2{font-size:clamp(32px,min(4.8vw,8.4vh),78px)}
+ .hero .copy{padding:clamp(92px,13vh,130px) var(--px) clamp(34px,6vh,90px)}
+ .hero h1{font-size:clamp(42px,min(6.3vw,9vh),118px);margin-bottom:clamp(16px,3vh,30px)}
+ .hero p.l{font-size:clamp(16px,2.1vh,19px);margin-bottom:clamp(18px,3.4vh,36px)}
+ .hint{margin-top:clamp(14px,3vh,40px)}
+ .why{padding:clamp(60px,10vh,110px) 0}
+ .why .hd{margin-bottom:clamp(24px,4.5vh,56px)}
+ .card{min-height:clamp(300px,42vh,520px)}
+ .test,.pk,.gal{padding-block:clamp(60px,10vh,110px)}
+ .pk .hd,.gal .hd{margin-bottom:clamp(22px,4vh,48px)}
+ .view{padding:clamp(34px,5vh,50px) 40px}
+ .info{padding:clamp(22px,3.6vh,40px) 40px}
+ .batt{margin-bottom:clamp(14px,2.6vh,26px)}
+ .batt label{min-height:clamp(64px,9vh,86px)}
+ .info ul{margin-bottom:clamp(16px,3vh,28px)}
+ .acc{height:min(60vh,680px)}
+ .proc{padding-top:clamp(60px,10vh,110px)}
+ .loc{min-height:min(86vh,780px)}
+}
+/* Phones and tablets: shield test controls right next to the panel */
+@media(max-width:960px){
+ .test .w{gap:0}
+ .test .w>div:first-child{display:contents}
+ .test .toggle{order:1;margin:22px 0 14px}
+ .test .pane{order:2}
+ .test .score{order:3;margin-top:22px}
+ .test .acts{order:4}
+ .test small{order:5}
+ .test .sr{order:6}
+ /* coverage levels right under the car */
+ .view{padding:34px 16px 6px;border-bottom:0}
+ .info{padding-top:6px}
+ .batt legend{margin-bottom:8px}
+}
+@media(max-width:400px){.batt fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}.batt label{min-height:58px;font-size:10px}.batt .tip{height:60px}}
+@media(max-width:640px){
+ .info{padding:6px 20px 26px}
+ .view .cap{left:16px;top:14px}
+}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .hero h1 .ln>span,.hero h1 mark,.hero p.l,.hero .cta,.hint,.hero .art,.card,.view .lit,.status.on i,.zap.on .pulse,.info li,.ans .swap,.wiz fieldset.on{animation:none!important}
@@ -475,7 +522,7 @@ footer .bot a{color:var(--wh);text-underline-offset:4px}footer .bot a:hover{colo
   <div class="cta"><a class="btn" href="#quote"><svg aria-hidden="true"><use href="#bolt"/></svg>Get a quote</a><a class="btn ghost" href="#packages">See packages</a></div>
   <span class="hint" aria-hidden="true"><i><svg><use href="#bolt"/></svg></i><span class="hv">Click anywhere to strike</span></span>
  </div>
- <div class="art"><img data-n="studio" data-w="2000" alt="Glossy black sports coupe under jagged neon-green light tubes in a dark studio" width="2000" height="1125" fetchpriority="high"></div>
+ <div class="art"><img data-n="studio" data-w="2000" src="https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_2000/v1796387183/voltage-v2/bolt-studio.jpg" srcset="https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_640/v1796387183/voltage-v2/bolt-studio.jpg 640w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_960/v1796387183/voltage-v2/bolt-studio.jpg 960w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_1280/v1796387183/voltage-v2/bolt-studio.jpg 1280w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_1600/v1796387183/voltage-v2/bolt-studio.jpg 1600w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_2000/v1796387183/voltage-v2/bolt-studio.jpg 2000w" sizes="(max-width:960px) 100vw, 54vw" alt="Glossy black sports coupe under jagged neon-green light tubes in a dark studio" width="2000" height="1125" fetchpriority="high"></div>
  <div class="edge" aria-hidden="true"><svg viewBox="0 0 100 1000" preserveAspectRatio="none"><path d="M40 0 L22 160 L46 190 L18 380 L44 410 L12 620 L38 650 L6 860 L20 880 L0 1000"/></svg></div>
  <div class="tagbox"><span>Self-healing film</span><span>Gloss &amp; matte</span><span>Hand-fitted</span></div>
 </section>
@@ -500,14 +547,14 @@ footer .bot a{color:var(--wh);text-underline-offset:4px}footer .bot a:hover{colo
  <div class="rv">
   <span class="eyebrow"><svg aria-hidden="true"><use href="#bolt"/></svg>Shield test</span>
   <h2>Throw some <mark><span>gravel.</span></mark></h2>
-  <p>Tap or click the black panel to fling a stone at it. Switch the film off and see what bare paint gets instead.</p>
-  <div class="toggle" role="group" aria-label="Film on the panel"><button type="button" aria-pressed="true" data-f="on">Film on</button><button type="button" aria-pressed="false" data-f="off">Bare paint</button></div>
-  <div class="score"><div class="good"><b id="sAbs">0</b><span>Hits absorbed</span></div><div class="bad"><b id="sChip">0</b><span>Chips in paint</span></div></div>
+  <p>Tap or click the black panel to fling a stone at bare paint. Then switch the film on and throw again.</p>
+  <div class="toggle" role="group" aria-label="Film on the panel"><button type="button" aria-pressed="true" data-f="off">Bare paint</button><button type="button" aria-pressed="false" data-f="on">Film on</button></div>
+  <div class="score"><div class="bad"><b id="sChip">0</b><span>Chips in paint</span></div><div class="good"><b id="sAbs">0</b><span>Hits absorbed</span></div></div>
   <div class="acts"><button class="btn blk" type="button" id="throw"><svg aria-hidden="true"><use href="#bolt"/></svg>Throw gravel</button><button class="btn ghost" type="button" id="reset" style="color:#000;border-color:#000">Reset panel</button></div>
   <small>A playful illustration, not a lab test. Film reduces chips from everyday road debris. It can’t stop every impact.</small>
   <p class="sr" id="tlive" aria-live="polite"></p>
  </div>
- <div class="pane rv d1" id="pane" data-film="on" aria-hidden="true"><div class="film"></div><span class="lbl">Tap to throw</span></div>
+ <div class="pane rv d1" id="pane" data-film="off" aria-hidden="true"><div class="film"></div><span class="lbl">Bare paint · tap to throw</span></div>
 </div></section>
 
 <div class="zap" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path class="base" d="M0 60 L180 60 L220 22 L260 98 L300 60 L900 60 L930 28 L960 92 L990 60 L1380 60 L1420 20 L1460 100 L1500 60 L1600 60"/><path class="bolt" d="M0 60 L180 60 L220 22 L260 98 L300 60 L900 60 L930 28 L960 92 L990 60 L1380 60 L1420 20 L1460 100 L1500 60 L1600 60"/><path class="pulse" d="M0 60 L180 60 L220 22 L260 98 L300 60 L900 60 L930 28 L960 92 L990 60 L1380 60 L1420 20 L1460 100 L1500 60 L1600 60"/></svg></div>
@@ -518,19 +565,30 @@ footer .bot a{color:var(--wh);text-underline-offset:4px}footer .bot a:hover{colo
   <div class="view" id="view">
    <span class="cap">Side view · covered panels glow</span>
    <svg viewBox="0 0 620 250" role="img" aria-label="Side view of a coupe with the covered panels highlighted in neon green">
-    <line class="gnd" x1="20" y1="234" x2="600" y2="234"/>
-    <path class="body" data-z="rear" d="M40 196 L46 148 Q56 128 110 122 L208 118 L208 196Z"/>
-    <path class="body" data-z="door" d="M208 118 L372 114 L372 196 L208 196Z"/>
-    <path class="body" data-z="roof" d="M222 114 Q268 64 332 64 Q380 66 408 108 L372 114Z"/>
-    <path class="glass" d="M240 112 Q272 76 326 76 Q362 78 386 108 L372 110 L240 112Z"/>
-    <path class="body" data-z="pillar" d="M372 114 L408 108 L420 118 L384 128Z"/>
-    <path class="body" data-z="hood" d="M384 128 L420 118 L540 142 L540 158 L384 156Z"/>
-    <path class="body" data-z="fender" d="M384 156 L540 158 L540 196 L384 196Z"/>
-    <path class="body" data-z="bumper" d="M540 142 Q580 150 584 196 L540 196Z"/>
-    <path class="body" data-z="rocker" d="M208 196 L372 196 L372 208 L208 208Z"/>
-    <ellipse class="body" data-z="mirror" cx="366" cy="122" rx="15" ry="8"/>
-    <circle class="wheel" cx="152" cy="196" r="38"/><circle class="rim" cx="152" cy="196" r="22"/>
-    <circle class="wheel" cx="468" cy="196" r="38"/><circle class="rim" cx="468" cy="196" r="22"/>
+    <defs><clipPath id="vbody"><path d="M38 188L38 150C38 136 44 126 52 122C120 112 200 82 262 66C290 58 318 56 340 58C372 60 400 76 430 102L448 112C500 118 545 124 572 134C590 140 598 152 598 166L596 192C596 200 590 204 582 204L516 204V200A48 48 0 0 0 420 200V212H198V200A48 48 0 0 0 102 200V204L50 204C42 202 38 196 38 188Z"/></clipPath>
+     <linearGradient id="vsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>
+    <line class="gnd" x1="20" y1="236" x2="600" y2="236"/>
+    <ellipse cx="318" cy="234" rx="272" ry="7" fill="#39ff14" opacity=".06"/>
+    <g clip-path="url(#vbody)">
+     <path class="body" data-z="rear" d="M0 0H200V250H0Z"/>
+     <path class="body" data-z="roof" d="M188 109L196 108C230 90 262 76 300 70C330 66 356 68 372 74L366 20H188Z"/>
+     <path class="body" data-z="pillar" d="M372 74L412 104L452 114V20H366Z"/>
+     <path class="body" data-z="door" d="M200 108L412 104L390 118V198H200Z"/>
+     <path class="body" data-z="fender" d="M390 118L412 104L452 114L556 136V206H390Z"/>
+     <path class="body" data-z="hood" d="M452 114L458 0H620V136H556Z"/>
+     <path class="body" data-z="bumper" d="M556 136H620V250H556Z"/>
+     <path class="body" data-z="rocker" d="M198 198H420V250H198Z"/>
+     <path d="M38 188L38 150C38 136 44 126 52 122C120 112 200 82 262 66C290 58 318 56 340 58C372 60 400 76 430 102L448 112C500 118 545 124 572 134C590 140 598 152 598 166L596 192C596 200 590 204 582 204L516 204V200A48 48 0 0 0 420 200V212H198V200A48 48 0 0 0 102 200V204L50 204C42 202 38 196 38 188Z" fill="url(#vsh)" pointer-events="none"/>
+    </g>
+    <path class="glass" d="M196 108C230 90 262 76 300 70C330 66 356 68 372 74L412 104C340 106 260 107 196 108Z"/>
+    <path d="M320 68V107" stroke="#1a1a1a" stroke-width="7"/>
+    <path class="ln" d="M200 113C300 111 420 111 556 141M232 132H256M342 130H364M318 110V198M54 160C70 158 90 158 100 160M520 182H590"/>
+    <path class="lamp" d="M566 136C580 140 592 148 596 158L574 154C568 150 566 144 566 136Z"/>
+    <path class="lamp r" d="M42 134L88 126L90 136L44 144Z"/>
+    <path class="body" data-z="mirror" d="M394 102C394 94 402 90 414 92L416 104C408 106 398 106 394 102Z"/>
+    <path class="ol" d="M38 188L38 150C38 136 44 126 52 122C120 112 200 82 262 66C290 58 318 56 340 58C372 60 400 76 430 102L448 112C500 118 545 124 572 134C590 140 598 152 598 166L596 192C596 200 590 204 582 204L516 204V200A48 48 0 0 0 420 200V212H198V200A48 48 0 0 0 102 200V204L50 204C42 202 38 196 38 188Z"/>
+    <g class="whl"><circle class="wheel" cx="150" cy="200" r="36"/><circle class="rim" cx="150" cy="200" r="24"/><path class="spk" d="M150 177V223M127 200H173M134 184L166 216M166 184L134 216"/><circle cx="150" cy="200" r="5" fill="#777"/></g>
+    <g class="whl"><circle class="wheel" cx="468" cy="200" r="36"/><circle class="rim" cx="468" cy="200" r="24"/><path class="spk" d="M468 177V223M445 200H491M452 184L484 216M484 184L452 216"/><circle cx="468" cy="200" r="5" fill="#777"/></g>
    </svg>
   </div>
   <div class="info">
@@ -656,6 +714,13 @@ footer .bot a{color:var(--wh);text-underline-offset:4px}footer .bot a:hover{colo
  /* ===== IMAGES (Cloudinary). If one fails, a built-in drawing shows instead. ===== */
  function ph(){var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#0e0e0e"/><path d="M0 150H320" stroke="#39ff14" stroke-opacity=".3"/><path d="M174 30 140 92h24l-10 58 48-74h-28z" fill="#39ff14" fill-opacity=".25"/></svg>';return "data:image/svg+xml,"+encodeURIComponent(s)}
  var P=ph();
+ /* Responsive photos: each screen downloads a copy sized for it, not the largest one. */
+ function set(i,u){if(i.hasAttribute("srcset"))return;var oe=i.onerror;i.onerror=function(){i.removeAttribute("srcset");i.removeAttribute("sizes");if(oe)oe.call(i)};
+  var m=/f_auto,q_auto,w_(\d+)/.exec(u);if(m){var mx=+m[1],ws=[480,800,1200,1600,2000].filter(function(w){return w<mx});ws.push(mx);
+  var r=i.getBoundingClientRect().width;i.sizes=r>0?Math.ceil(r)+"px":"100vw";
+  i.srcset=ws.map(function(w){return u.replace(/f_auto,q_auto,w_\d+/,"f_auto,q_auto,w_"+w)+" "+w+"w"}).join(", ")}
+  i.src=u}
+
  var C="https://res.cloudinary.com/u6w8tqkq/image/upload/",V={hero:"1796387211/ppf-demo/voltage-hero.jpg",install:"1796387212/ppf-demo/voltage-install.jpg",truck:"1796387213/ppf-demo/voltage-truck.jpg",peel:"1796387214/ppf-demo/voltage-peel.jpg"};
  /* New AI stand-in photos on the u6w8tqkq account. Blur and crop steps hide AI-made badges, signs and a partial face. */
  var R="https://res.cloudinary.com/u6w8tqkq/image/upload/",N={
@@ -664,7 +729,7 @@ footer .bot a{color:var(--wh);text-underline-offset:4px}footer .bot a:hover{colo
   bgc:["e_blur_region:1500,x_830,y_920,w_110,h_50/e_blur_region:1500,x_495,y_495,w_70,h_45/","v1796387182/voltage-v2/bgc-night.jpg"],
   inspect:["e_blur_region:1500,x_2095,y_660,w_75,h_70/c_crop,g_west,w_0.86,h_1.0/","v1796387184/voltage-v2/inspect.jpg"]};
  function src(i){var w=i.dataset.w||1400;if(i.dataset.k)return C+"f_auto,q_auto,w_"+w+"/v"+V[i.dataset.k];var n=N[i.dataset.n];return R+n[0]+"f_auto,q_auto,w_"+w+"/"+n[1]}
- D.querySelectorAll("img[data-k],img[data-n]").forEach(function(i){i.onerror=function(){i.onerror=null;i.src=P};i.src=src(i)});
+ D.querySelectorAll("img[data-k],img[data-n]").forEach(function(i){i.onerror=function(){i.onerror=null;i.src=P};set(i,src(i))});
 
  /* ===== HEADER, PROGRESS, RAIL ===== */
  var top=D.getElementById("top"),rail=D.getElementById("rail"),rlinks=[].slice.call(rail.querySelectorAll("a")),locbg=D.getElementById("locbg"),loc=D.querySelector(".loc");

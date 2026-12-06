@@ -16,6 +16,7 @@
 <meta property="og:image:alt" content="PRISMA Film Lab logo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"PRISMA Film Lab (sample business)","description":"Paint protection film installation. Fictional sample business for design demonstration.","image":"https://res.cloudinary.com/u6w8tqkq/image/upload/c_crop,x_120,y_170,w_1830,h_380/w_900/c_pad,w_1200,h_630,b_rgb:170a24/f_jpg,q_auto/v1796387157/Prisma_Film_Lab_Logo.png","telephone":"0917 000 0000","email":"hello@prismafilmlab.example","address":{"@type":"PostalAddress","streetAddress":"123 Sample St., Kamuning","addressLocality":"Quezon City","addressCountry":"PH"},"openingHours":"Mo-Sa 09:00-19:00","priceRange":"₱₱₱"}</script>
+<link rel="preload" as="image" href="https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_2000/v1796387196/ppf-demo/prisma-hero.jpg" imagesrcset="https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_640/v1796387196/ppf-demo/prisma-hero.jpg 640w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_960/v1796387196/ppf-demo/prisma-hero.jpg 960w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_1280/v1796387196/ppf-demo/prisma-hero.jpg 1280w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_1600/v1796387196/ppf-demo/prisma-hero.jpg 1600w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_2000/v1796387196/ppf-demo/prisma-hero.jpg 2000w" imagesizes="(max-width:900px) 100vw, 50vw" fetchpriority="high">
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
@@ -509,7 +510,7 @@ footer{background:var(--ink);color:var(--mute-d);padding:80px 0 36px;font-size:1
   </div>
   <div class="hero-art" id="art">
    <div class="sticker"><div><svg aria-hidden="true"><use href="#peli"/></svg><b>Peli says: no chips today</b></div></div>
-   <div class="big"><img data-k="hero" alt="Candy-violet hatchback on a lime-green studio backdrop" width="1400" height="1050" fetchpriority="high"></div>
+   <div class="big"><img data-k="hero" src="https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_2000/v1796387196/ppf-demo/prisma-hero.jpg" srcset="https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_640/v1796387196/ppf-demo/prisma-hero.jpg 640w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_960/v1796387196/ppf-demo/prisma-hero.jpg 960w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_1280/v1796387196/ppf-demo/prisma-hero.jpg 1280w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_1600/v1796387196/ppf-demo/prisma-hero.jpg 1600w, https://res.cloudinary.com/u6w8tqkq/image/upload/f_auto,q_auto,w_2000/v1796387196/ppf-demo/prisma-hero.jpg 2000w" sizes="(max-width:900px) 100vw, 50vw" alt="Candy-violet hatchback on a lime-green studio backdrop" width="1400" height="1050" fetchpriority="high"></div>
    <span class="peel" aria-hidden="true"><span class="hv">Hover to peel</span><span class="tp">Tap to peel</span></span>
    <div class="small"><img data-k="satin" alt="Satin matte teal crossover parked in an orange-lit garage" width="600" height="400" loading="lazy"></div>
   </div>
@@ -682,6 +683,13 @@ footer{background:var(--ink);color:var(--mute-d);padding:80px 0 36px;font-size:1
  /* ===== IMAGES: Cloudinary. If one fails, a built-in drawing shows instead. ===== */
  function ph(){var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2358"/><stop offset="1" stop-color="#170a24"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><g fill="none" stroke="#cdf23c" stroke-opacity=".18"><path d="M0 150H320M0 120H320"/></g><path d="M36 128Q44 104 92 98L126 76Q170 64 212 76L248 98Q284 104 290 124V134H36Z" fill="#000" fill-opacity=".45" stroke="#cdf23c" stroke-width="2"/><circle cx="96" cy="134" r="16" fill="#000" stroke="#cdf23c" stroke-width="2"/><circle cx="234" cy="134" r="16" fill="#000" stroke="#cdf23c" stroke-width="2"/></svg>';return "data:image/svg+xml,"+encodeURIComponent(s)}
  var P=ph();
+ /* Responsive photos: each screen downloads a copy sized for it, not the largest one. */
+ function set(i,u){if(i.hasAttribute("srcset"))return;var oe=i.onerror;i.onerror=function(){i.removeAttribute("srcset");i.removeAttribute("sizes");if(oe)oe.call(i)};
+  var m=/f_auto,q_auto,w_(\d+)/.exec(u);if(m){var mx=+m[1],ws=[480,800,1200,1600,2000].filter(function(w){return w<mx});ws.push(mx);
+  var r=i.getBoundingClientRect().width;i.sizes=r>0?Math.ceil(r)+"px":"100vw";
+  i.srcset=ws.map(function(w){return u.replace(/f_auto,q_auto,w_\d+/,"f_auto,q_auto,w_"+w)+" "+w+"w"}).join(", ")}
+  i.src=u}
+
  var C="https://res.cloudinary.com/u6w8tqkq/image/upload/",V={hero:"1796387196",satin:"1796387197",suv:"1796387198",night:"1796387199",hands:"1796387201",plotter:"1796387202",wear:"1796387203"};
  function U(k){return C+"f_auto,q_auto,w_"+(k==="hero"||k==="night"?2000:1400)+"/v"+V[k]+"/ppf-demo/prisma-"+k+".jpg"}
  /* New photos (AI-generated stand-ins) on the u6w8tqkq account. Blur regions hide AI-made badges and plate text. */
@@ -691,8 +699,8 @@ footer{background:var(--ink);color:var(--mute-d);padding:80px 0 36px;font-size:1
   monsoon:["e_blur_region:2000,x_1540,y_1055,w_115,h_100/e_blur_region:1500,x_880,y_1095,w_70,h_55/e_blur_region:1500,x_900,y_1030,w_70,h_35/e_blur_region:1500,x_1865,y_1058,w_55,h_35/","v1796387173/prisma-v2/monsoon.jpg"],
   studio:["e_blur_region:1500,x_2180,y_770,w_60,h_60/e_blur_region:1500,x_2025,y_840,w_65,h_35/e_blur_region:1500,x_2280,y_812,w_45,h_30/e_blur_region:2000,x_2145,y_925,w_140,h_100/e_blur_region:1000,x_1765,y_1080,w_35,h_35/e_blur_region:1000,x_1100,y_948,w_36,h_36/","v1796387174/prisma-v2/studio.jpg"]};
  function NU(k,w){var n=N[k];return R+n[0]+"f_auto,q_auto,w_"+(w||1400)+"/"+n[1]}
- D.querySelectorAll("img[data-k]").forEach(function(i){i.onerror=function(){i.onerror=null;i.src=P};i.src=U(i.dataset.k)});
- D.querySelectorAll("img[data-n]").forEach(function(i){i.onerror=function(){i.onerror=null;i.src=P};i.src=NU(i.dataset.n,i.dataset.w)});
+ D.querySelectorAll("img[data-k]").forEach(function(i){i.onerror=function(){i.onerror=null;i.src=P};set(i,U(i.dataset.k))});
+ D.querySelectorAll("img[data-n]").forEach(function(i){i.onerror=function(){i.onerror=null;i.src=P};set(i,NU(i.dataset.n,i.dataset.w))});
 
  /* ===== NAV ===== */
  var nav=D.getElementById("nav"),mn=D.getElementById("menu"),bg=D.querySelector(".burger"),blob=mn.querySelector(".blob"),prog=D.querySelector(".prog"),totop=D.getElementById("totop"),lastY=scrollY;

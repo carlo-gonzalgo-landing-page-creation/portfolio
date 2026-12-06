@@ -1,6 +1,6 @@
 # Car Care Conversions
 
-> Custom, hand-coded landing pages for car care businesses in the Philippines and the US: PPF, ceramic and graphene coating, detailing, car wrap, window tint, auto glass and auto repair shops. One-time price with a .com domain included for the first year, no mandatory monthly fees. Built by Carlo Gonzalgo.
+> Custom-coded landing pages for car care businesses in the Philippines and the US: PPF, ceramic and graphene coating, detailing, car wrap, window tint, auto glass and auto repair shops. One-time price with a .com domain included for the first year, no mandatory monthly fees. Built by Carlo Gonzalgo.
 
 Car Care Conversions is a one-person web design business run by Carlo Gonzalgo in the Philippines. Each website is a single fast page built from the shop's own brand, photos and services, set up for Google search and hosted on Cloudflare Pages (free static hosting, subject to Cloudflare's terms and service limits). After full payment, the client owns the files, the hosting account and the domain.
 

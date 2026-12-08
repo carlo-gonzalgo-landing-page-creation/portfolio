@@ -1,8 +1,8 @@
 # Car Care Conversions
 
-> Custom-coded landing pages for car care businesses in the Philippines and the US: PPF, ceramic and graphene coating, detailing, car wrap, window tint, auto glass and auto repair shops. One-time price with a .com domain included for the first year, no mandatory monthly fees. Built by Carlo Gonzalgo.
+> Custom-coded landing pages for car care businesses in the Philippines, the United States, Australia and Canada: PPF, ceramic and graphene coating, detailing, car wrap, window tint, auto glass and auto repair shops. One-time price with a .com domain included for the first year, no mandatory monthly fees. Built by Carlo Gonzalgo.
 
-Car Care Conversions is a one-person web design business run by Carlo Gonzalgo in the Philippines. Each website is a single fast page built from the shop's own brand, photos and services, set up for Google search and hosted on Cloudflare Pages (free static hosting, subject to Cloudflare's terms and service limits). After full payment, the client owns the files, the hosting account and the domain.
+Car Care Conversions is a one-person web design business run by Carlo Gonzalgo in the Philippines, serving shops in the Philippines, the US, Australia and Canada. Each website is a single fast page built from the shop's own brand, photos and services, set up for Google search and hosted on Cloudflare Pages (free static hosting, subject to Cloudflare's terms and service limits). After full payment, the client owns the files, the hosting account and the domain.
 
 ## Main pages
 
@@ -11,9 +11,11 @@ Car Care Conversions is a one-person web design business run by Carlo Gonzalgo i
 
 ## Packages (one-time prices)
 
-- Sport, ₱6,500: custom one-page site with photos, services and gallery, video reels, a before/after slider, an interactive tool, custom service images, Messenger, call and Google Maps buttons, SEO and Google Search Console setup, .com domain for the first year, 2 revision rounds, 14-day bug fixes
-- Track, ₱9,500: everything in Sport plus up to 3 city service pages, Google Business Profile guidance and 3 revision rounds
-- GT, ₱12,500: everything in Track plus a mini-site with up to 6 service or city pages and a gallery page, an English/Taglish switch, a 30 to 45 second promo reel of the new site, Facebook launch graphics, 4 revision rounds and 14-day bug fixes
+The website shows prices in the visitor's own currency: pesos in the Philippines, Australian dollars in Australia, Canadian dollars in Canada, and US dollars in the US and elsewhere.
+
+- Sport (₱6,500 in the Philippines, $150 USD, A$230 AUD, C$215 CAD): custom one-page site with photos, services and gallery, video reels, a before/after slider, an interactive tool, custom service images, Messenger, call and Google Maps buttons, SEO and Google Search Console setup, .com domain for the first year, 2 revision rounds, 14-day bug fixes
+- Track (₱9,500 in the Philippines, $200 USD, A$300 AUD, C$285 CAD): everything in Sport plus up to 3 city service pages, Google Business Profile guidance and 3 revision rounds
+- GT (₱12,500 in the Philippines, $250 USD, A$380 AUD, C$355 CAD): everything in Track plus a mini-site with up to 6 service or city pages and a gallery page, an English/Taglish switch, a 30 to 45 second promo reel of the new site, Facebook launch graphics, 4 revision rounds and 14-day bug fixes
 
 Domain renewals after the first year are paid by the client. Premium-priced domains are quoted separately. Extra changes after launch are quoted separately.
 

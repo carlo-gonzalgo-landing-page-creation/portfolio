@@ -139,7 +139,7 @@ p{margin:0}
 .brand b{display:block; font-family:var(--disp); font-style:italic; font-weight:900; font-size:21px; text-transform:uppercase; line-height:22px; white-space:nowrap}
 .brand small{display:block; font-family:var(--mono); font-size:11px; line-height:11px; letter-spacing:.18em; color:var(--muted); text-transform:uppercase}
 .nav{display:flex; align-items:center; gap:2px; padding:4px; border:1px solid var(--line-2); background:rgba(0,0,0,.35)}
-.nav a{position:relative; display:flex; align-items:center; min-height:40px; padding:0 14px; font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; color:var(--muted); transition:color .2s, background .2s}
+.nav a{position:relative; display:flex; align-items:center; min-height:40px; padding:0 14px; white-space:nowrap; font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; color:var(--muted); transition:color .2s, background .2s}
 .nav a:hover{color:var(--text); background:rgba(255,255,255,.04)}
 .nav a[aria-current="true"]{color:var(--on-red); background:var(--red); box-shadow:0 0 18px rgba(255,30,45,.35)}
 .burger{display:none; width:48px; height:48px; border:1px solid var(--line-2); background:none; cursor:pointer; position:relative}
@@ -161,6 +161,7 @@ p{margin:0}
 .mnav a.ml span{font-family:var(--mono); font-style:normal; font-size:12px; color:var(--red); font-weight:400}
 .mnav .btn{margin-top:18px}
 @media (max-width:1200px){.nav, .hdr-cta{display:none} .burger{display:block}}
+@media (min-width:1201px) and (max-width:1340px){.nav a{padding:0 10px; letter-spacing:.1em}}
 @media (max-width:480px){.brand small{display:none} .brand > span{height:auto} .brand b{font-size:16px} .brand .logo{width:auto; height:30px}}
 @media (max-width:400px){.kicker{letter-spacing:.1em; font-size:11px} .brand b{font-size:12px} .brand .logo{width:auto; height:22px} .brand{gap:9px}}
 
@@ -791,6 +792,7 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
       <a href="#edge" data-spy="edge">Why me</a>
       <a href="#hood" data-spy="hood">Specs</a>
       <a href="#packages" data-spy="packages">Packages</a>
+      <a href="#dyno" data-spy="dyno">Speed</a>
       <a href="#process" data-spy="process">Process</a>
       <a href="#faq" data-spy="faq">FAQ</a>
     </nav>
@@ -806,10 +808,11 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
   <a class="ml" href="#why"><span>03</span>Why a website</a>
   <a class="ml" href="#hood"><span>04</span>Specs</a>
   <a class="ml" href="#packages"><span>05</span>Packages</a>
-  <a class="ml" href="#dyno"><span>06</span>Speed and Google</a>
-  <a class="ml" href="#process"><span>07</span>Process</a>
-  <a class="ml" href="#about"><span>08</span>About me</a>
-  <a class="ml" href="#faq"><span>09</span>FAQ</a>
+  <a class="ml" href="#payment"><span>06</span>Payment</a>
+  <a class="ml" href="#dyno"><span>07</span>Speed and Google</a>
+  <a class="ml" href="#process"><span>08</span>Process</a>
+  <a class="ml" href="#about"><span>09</span>About me</a>
+  <a class="ml" href="#faq"><span>10</span>FAQ</a>
   <a class="btn btn-p" href="#contact">Start your build</a>
 </nav>
 
@@ -1454,7 +1457,7 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
   var shift = $('.shift'), N = 18;
   for (var s = 0; s < N; s++) { var li = document.createElement('i'); if (s >= 10) li.className = s >= 14 ? 'r' : 'y'; shift.appendChild(li); }
   var leds = $$('i', shift), mbar = $('#mbar'), hero = $('.hero'), trackEl = $('#track'), tProg = $('#tProg'), lapsM = $('#lapsM');
-  var spyIds = ['showroom','edge','hood','packages','process','faq'], M = {}, lastLit = -1, curSpy = null, ticking = false;
+  var spyIds = ['showroom','edge','hood','packages','dyno','process','faq'], M = {}, lastLit = -1, curSpy = null, ticking = false;
   function measure(){
     var y = window.scrollY;
     M.vh = window.innerHeight; M.max = document.documentElement.scrollHeight - M.vh; M.hero = hero.offsetHeight;

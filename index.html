@@ -451,6 +451,21 @@ p{margin:0}
 .build .odo{color:var(--red); font-variant-numeric:tabular-nums}
 .build .acts{display:flex; gap:12px; flex-wrap:wrap}
 .curnote{margin:0 0 22px}
+.pay{margin-top:30px; border:1px solid var(--line-2); background:rgba(16,16,16,.9); padding:24px 26px}
+.pay-h{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; margin-bottom:18px}
+.pay-h h3{margin:0; font-family:var(--disp); font-style:italic; font-weight:800; text-transform:uppercase; font-size:clamp(24px,2.4vw,34px); line-height:1}
+.pay-h h3 .r{color:var(--red)}
+.pay-split{display:grid; grid-template-columns:1fr 1fr; height:10px; margin-bottom:18px; gap:4px}
+.pay-split i{background:var(--red)} .pay-split i+i{background:repeating-linear-gradient(-45deg, var(--red) 0 6px, transparent 6px 12px); border:1px solid var(--red)}
+.pay-g{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+.pay-c{padding:16px 18px; background:rgba(30,30,30,.8); border:1px solid var(--line)}
+.pay-c small{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; color:var(--red); text-transform:uppercase}
+.pay-c b{display:block; margin:6px 0; font-size:18px; text-transform:uppercase; line-height:1.1}
+.pay-c span{display:block; color:var(--muted); font-size:14px; line-height:1.5}
+.pay-c .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.pay-c .chips em{font-style:normal; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border:1px solid var(--line-2); color:var(--text)}
+@media (max-width:1100px){.pay-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pay{padding:20px 16px} .pay-g{grid-template-columns:minmax(0,1fr)}}
 .fine{margin-top:18px; color:var(--dim); font-size:13.5px; max-width:110ch}
 @media (max-width:1100px){.stickers{grid-template-columns:minmax(0,1fr); max-width:620px} .stk{--rot:0deg!important} .build{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.build .acts .btn{flex:1 1 100%}}
@@ -1088,6 +1103,19 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
         <a class="btn btn-o" id="bWa" href="https://wa.me/639952331416" target="_blank" rel="noopener">Or WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
+    <div class="pay rv" id="payment" aria-labelledby="pay-h">
+      <div class="pay-h">
+        <h3 id="pay-h">How <span class="r">payment</span> works</h3>
+        <span class="hud">50% to start · 50% before launch</span>
+      </div>
+      <div class="pay-split" aria-hidden="true"><i></i><i></i></div>
+      <div class="pay-g">
+        <div class="pay-c"><small>Step 1</small><b>50% deposit</b><span>Paid before I start building. It locks in your build slot. <span id="payDep">₱4,750 on Track</span></span></div>
+        <div class="pay-c"><small>Step 2</small><b>50% balance</b><span>Paid once you've approved your finished site, before it goes live on your .com.</span></div>
+        <div class="pay-c"><small>Ways to pay</small><b>Local or abroad</b><span>Philippines:</span><span class="chips"><em>GCash</em><em>Maya</em><em>Bank transfer</em></span><span style="margin-top:8px">International:</span><span class="chips"><em>PayPal</em><em>Wise</em></span></div>
+        <div class="pay-c"><small>No surprises</small><b>One-time price</b><span>No monthly fees. You get a receipt for every payment, and you own everything after the final payment.</span></div>
+      </div>
+    </div>
     <p class="fine">Prices are one-time and cover the first year of a standard, available .com domain. Domain renewals after the first year are paid by you, directly to the registrar. Premium-priced domains are quoted separately. Hosting is free on Cloudflare Pages, subject to Cloudflare's terms and service limits. Extra changes after launch and new features are quoted separately.</p>
   </div>
 </section>
@@ -1271,11 +1299,12 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
         <details name="faq"><summary><span class="q">01</span>Do I need to pay monthly for hosting?<span class="pm" aria-hidden="true"></span></summary><p class="ans">No. Your site runs on Cloudflare Pages' free static hosting, so there's no monthly hosting subscription. Free hosting is subject to Cloudflare's terms and service limits.</p></details>
         <details name="faq"><summary><span class="q">02</span>Is the .com domain really included?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Yes, in every package. The first year of a standard, available .com domain is included. After the first year, the yearly renewal is paid by you, directly to the registrar. Premium-priced domains are quoted separately.</p></details>
         <details name="faq"><summary><span class="q">03</span>What's the difference between the packages?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Sport is the full one-page site: your work, videos, a before-and-after slider, an interactive tool, custom service images and Google Search Console setup. Track adds up to 3 extra service pages for your city and Google Business Profile guidance. GT is the complete launch: a mini-site with up to 6 service or city pages and a gallery, an English/Taglish switch, and a promo reel of your new site.</p></details>
-        <details name="faq"><summary><span class="q">04</span>Who owns my website and domain?<span class="pm" aria-hidden="true"></span></summary><p class="ans">You do. After full payment, you own the website files. The hosting account and domain are set up under your ownership and control.</p></details>
-        <details name="faq"><summary><span class="q">05</span>Can I request changes later?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Yes, anytime. Bugs within the original scope are fixed free for 14 days after launch. New sections, new features and other changes are quoted separately. There's no mandatory monthly maintenance fee.</p></details>
-        <details name="faq"><summary><span class="q">06</span>Do I need technical knowledge?<span class="pm" aria-hidden="true"></span></summary><p class="ans">No. I handle the build, the domain and hosting setup, and launch. If something technical comes up later, just message me.</p></details>
-        <details name="faq"><summary><span class="q">07</span>Can it connect to my Facebook page and Messenger?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Yes. Your site links to your Facebook page, Messenger, phone and other social accounts, so customers can reach you however they prefer.</p></details>
-        <details name="faq"><summary><span class="q">08</span>Will my site show up on Google?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Every build is set up to be found: search-ready titles and descriptions, your business details in a format Google reads, a sitemap, and fast loading on phones that I test in PageSpeed Insights. After launch, I add your site to Google Search Console and Bing Webmaster Tools and request indexing, and I include a summary file for AI search tools. Rankings still depend on competition, your Google Business Profile and reviews, so I can't promise a position, but I'll guide you on those too.</p></details>
+        <details name="faq"><summary><span class="q">04</span>How do I pay?<span class="pm" aria-hidden="true"></span></summary><p class="ans">A 50% deposit before I start building, and the other 50% once you've approved your finished site, before it goes live. In the Philippines you can pay by GCash, Maya or bank transfer. From abroad, PayPal or Wise.</p></details>
+        <details name="faq"><summary><span class="q">05</span>Who owns my website and domain?<span class="pm" aria-hidden="true"></span></summary><p class="ans">You do. After full payment, you own the website files. The hosting account and domain are set up under your ownership and control.</p></details>
+        <details name="faq"><summary><span class="q">06</span>Can I request changes later?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Yes, anytime. Bugs within the original scope are fixed free for 14 days after launch. New sections, new features and other changes are quoted separately. There's no mandatory monthly maintenance fee.</p></details>
+        <details name="faq"><summary><span class="q">07</span>Do I need technical knowledge?<span class="pm" aria-hidden="true"></span></summary><p class="ans">No. I handle the build, the domain and hosting setup, and launch. If something technical comes up later, just message me.</p></details>
+        <details name="faq"><summary><span class="q">08</span>Can it connect to my Facebook page and Messenger?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Yes. Your site links to your Facebook page, Messenger, phone and other social accounts, so customers can reach you however they prefer.</p></details>
+        <details name="faq"><summary><span class="q">09</span>Will my site show up on Google?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Every build is set up to be found: search-ready titles and descriptions, your business details in a format Google reads, a sitemap, and fast loading on phones that I test in PageSpeed Insights. After launch, I add your site to Google Search Console and Bing Webmaster Tools and request indexing, and I include a summary file for AI search tools. Rankings still depend on competition, your Google Business Profile and reviews, so I can't promise a position, but I'll guide you on those too.</p></details>
       </div>
     </div>
   </div>
@@ -1704,6 +1733,7 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
     if (focus) el.focus();
     curTrim = el; var name = el.getAttribute('data-trim'), price = priceOf(el);
     bTrim.textContent = name;
+    var pd = $('#payDep'); if (pd) pd.textContent = 'Example: ' + peso(price / 2) + ' on ' + name + '.';
     var from = shown, start = performance.now(); cancelAnimationFrame(anim);
     (function step(now){ var k = reduce ? 1 : Math.min(1, (now - start) / 650); var e = 1 - Math.pow(1 - k, 3); shown = from + (price - from) * e; odo.textContent = peso(shown); if (k < 1) anim = requestAnimationFrame(step); })(start);
     bMsg = 'Hi Carlo! I’m interested in the ' + name + ' package (' + peso(price) + ') for my shop.';

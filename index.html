@@ -1282,11 +1282,16 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
           <div class="fld"><label for="fShop">Shop name</label><input id="fShop" autocomplete="organization" placeholder="e.g. Apex Coating Studio" required></div>
         </div>
         <div class="f2">
+          <div class="fld"><label for="fCountry">Country</label>
+            <select id="fCountry" autocomplete="country-name"><option selected data-cur="PHP">Philippines</option><option data-cur="USD">United States</option><option data-cur="AUD">Australia</option><option data-cur="CAD">Canada</option><option data-cur="USD">Other country</option></select></div>
           <div class="fld"><label for="fCity">City</label><input id="fCity" autocomplete="address-level2" placeholder="e.g. Quezon City"></div>
+        </div>
+        <div class="f2">
+          <div class="fld"><label for="fSocial">FB or Social Media Link</label><input id="fSocial" type="url" inputmode="url" autocomplete="url" placeholder="e.g. facebook.com/apexcoating"></div>
           <div class="fld"><label for="fTrim">Package</label>
             <select id="fTrim"><option data-p="opt-sport">Sport · ₱6,500</option><option selected data-p="opt-track">Track · ₱9,500</option><option data-p="opt-gt">GT · ₱12,500</option><option>Not sure yet</option></select></div>
         </div>
-        <div class="fld"><label for="fMsg">Message (optional)</label><textarea id="fMsg" placeholder="Your Facebook page link, services, or any questions"></textarea></div>
+        <div class="fld"><label for="fMsg">Message (optional)</label><textarea id="fMsg" placeholder="Your services, or any questions"></textarea></div>
         <div class="cf-foot">
           <a class="ignite" id="sendMs" href="https://m.me/carcareconversions" target="_blank" rel="noopener" aria-label="Copy your message and open Messenger (opens in a new tab)"><span><i style="font-style:normal">Engine start</i><b>Messenger</b><i style="font-style:normal">Push to send</i></span></a>
           <div class="cf-side">
@@ -1614,7 +1619,7 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
     AUD:{sym:'A$', p:{sport:230,  track:300,  gt:380},   name:'Australian dollars',  code:'A$ AUD', city:'Brisbane'},
     CAD:{sym:'C$', p:{sport:215,  track:285,  gt:355},   name:'Canadian dollars',    code:'C$ CAD', city:'Calgary'}
   };
-  var CUR = 'PHP';
+  var CUR = 'PHP', ctryPicked = false;
   function fmt(n){ return CURS[CUR].sym + Math.round(n).toLocaleString('en-US'); }
   function priceOf(el){ return CURS[CUR].p[el.getAttribute('data-trim').toLowerCase()]; }
   function peso(n){ return fmt(n); }
@@ -1632,9 +1637,14 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
     $$('[data-p]').forEach(function(el){ el.textContent = ptext(el.getAttribute('data-p')); });
     var note = $('#curNote'); if (note) note.textContent = 'Prices shown in ' + CURS[c].name + ' (' + CURS[c].code + ')';
     var city = $('#fCity'); if (city) city.placeholder = 'e.g. ' + CURS[c].city;
+    var ctry = $('#fCountry'); if (ctry && !ctryPicked && ctry.options[ctry.selectedIndex].getAttribute('data-cur') !== c) { for (var q = 0; q < ctry.options.length; q++) if (ctry.options[q].getAttribute('data-cur') === c) { ctry.selectedIndex = q; break; } }
     document.documentElement.setAttribute('data-cur', c);
     if (typeof GEARS !== 'undefined' && gi === 0) { $('#gDesc').textContent = fx(GEARS[0].d); $('#gUs').textContent = fx(GEARS[0].us); }
     if (curTrim) { shown = priceOf(curTrim); selectTrim(curTrim); }
+  }
+  function guessCountry(cc){   /* default the form's Country to the visitor's country, "Other country" if not one of the four */
+    var ctry = $('#fCountry'); if (!ctry || ctryPicked) return;
+    var i = {PH:0, US:1, AU:2, CA:3}[cc]; ctry.selectedIndex = (i === undefined) ? ctry.options.length - 1 : i;
   }
   function curOfCountry(cc){ return {PH:'PHP', US:'USD', AU:'AUD', CA:'CAD'}[cc] || 'USD'; }
   function curOfZone(tz){
@@ -1648,15 +1658,16 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
   try {
     var qp = new URLSearchParams(location.search);
     forced = (qp.get('cur') || '').toUpperCase();
-    if (!CURS[forced]) forced = qp.get('country') ? curOfCountry(qp.get('country').toUpperCase()) : '';
+    var qc = (qp.get('country') || '').toUpperCase();
+    if (!CURS[forced]) forced = qc ? curOfCountry(qc) : '';
   } catch(e) {}
-  if (forced) setCur(forced);
+  if (forced) { setCur(forced); if (qc) guessCountry(qc); }
   else {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
-    if (tz) setCur(curOfZone(tz));
+    if (tz) { setCur(curOfZone(tz)); if (curOfZone(tz) === 'USD' && !/^(America|US)\//.test(tz)) guessCountry('XX'); }
     if (location.protocol !== 'file:' && window.fetch) fetch('/cdn-cgi/trace', {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
       var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t || '');
-      if (m) setCur(curOfCountry(m[1]));
+      if (m) { setCur(curOfCountry(m[1])); guessCountry(m[1]); }
     }).catch(function(){});
   }
   function selectTrim(el, focus){
@@ -1670,6 +1681,8 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
     bWa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(bMsg);
     var sel = $('#fTrim'); for (var k = 0; k < sel.options.length; k++) if (sel.options[k].text.indexOf(name) === 0) sel.selectedIndex = k;
   }
+  /* Country in the inquiry form: picking one switches prices to that country's currency */
+  $('#fCountry').addEventListener('change', function(){ ctryPicked = true; var o = this.options[this.selectedIndex]; setCur(o.getAttribute('data-cur')); });
   trims.forEach(function(t, i){
     t.addEventListener('click', function(){ selectTrim(t); });
     t.addEventListener('keydown', function(e){
@@ -1694,7 +1707,9 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
     var lines = ['Hi Carlo! I’d like a website for my shop.'];
     if (v('fName')) lines.push('Name: ' + v('fName'));
     if (v('fShop')) lines.push('Shop: ' + v('fShop'));
+    lines.push('Country: ' + $('#fCountry').value);
     if (v('fCity')) lines.push('City: ' + v('fCity'));
+    if (v('fSocial')) lines.push('Facebook/Social: ' + v('fSocial'));
     lines.push('Package: ' + $('#fTrim').value);
     if (v('fMsg')) lines.push('', v('fMsg'));
     return lines.join('\n');

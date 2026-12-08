@@ -19,6 +19,10 @@ The website shows prices in the visitor's own currency: pesos in the Philippines
 
 Domain renewals after the first year are paid by the client. Premium-priced domains are quoted separately. Extra changes after launch are quoted separately.
 
+## Payment
+
+A 50% downpayment before the build starts, and the other 50% after the client approves the finished site, before it goes live. In the Philippines: GCash, or from Maya or a bank app to GCash through InstaPay. Outside the Philippines: PayPal or Wise. Every payment gets a payment confirmation.
+
 ## Sample pages (fictional businesses, for demonstration only)
 
 - [Stratos Armor Works](https://carcareconversions.com/stratos): cinematic PPF studio with a coverage planner

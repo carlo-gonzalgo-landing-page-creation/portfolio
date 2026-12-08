@@ -568,6 +568,14 @@ form.cf::before{content:""; position:absolute; left:0; right:0; top:0; height:6p
 .ignite span{position:relative; display:grid; gap:5px; justify-items:center; font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; line-height:1; color:var(--muted)}
 .ignite span b{display:block; font-family:var(--disp); font-style:italic; font-weight:900; font-stretch:100%; font-size:15px; letter-spacing:.02em; color:#fff; line-height:1}
 .ignite:hover{box-shadow:0 0 0 6px #070707, 0 0 0 8px var(--red), 0 0 50px var(--glow), inset 0 -6px 14px rgba(0,0,0,.6)}
+.ignite{animation:ignPulse 1.8s ease-in-out infinite}
+.ignite::after{content:""; position:absolute; inset:-8px; border-radius:50%; border:2px solid var(--red); opacity:0; pointer-events:none; animation:ignRing 1.8s ease-out infinite}
+@keyframes ignPulse{0%,100%{transform:scale(1); box-shadow:0 0 0 6px #070707, 0 0 0 8px var(--line-2), 0 0 30px -4px var(--glow), inset 0 -6px 14px rgba(0,0,0,.6)} 50%{transform:scale(1.07); box-shadow:0 0 0 6px #070707, 0 0 0 8px var(--red), 0 0 60px 6px var(--glow), inset 0 -6px 14px rgba(0,0,0,.6)}}
+@keyframes ignRing{0%{transform:scale(1); opacity:.9} 100%{transform:scale(1.5); opacity:0}}
+@keyframes ignGlow{0%,100%{box-shadow:0 0 0 6px #070707, 0 0 0 8px var(--line-2), 0 0 30px -4px var(--glow), inset 0 -6px 14px rgba(0,0,0,.6)} 50%{box-shadow:0 0 0 6px #070707, 0 0 0 8px var(--red), 0 0 60px 6px var(--glow), inset 0 -6px 14px rgba(0,0,0,.6)}}
+/* Reduced motion (e.g. Windows "Animation effects" off): keep a slow glow so the button still reads as a button, no growing or rings */
+@media (prefers-reduced-motion: reduce){ .ignite{animation:ignGlow 2.4s ease-in-out infinite} .ignite::after{animation:none; opacity:0} }
+.ignite:hover,.ignite:focus-visible{animation-play-state:paused}
 .ignite:active{transform:scale(.96)}
 .ignite:focus-visible{outline:3px solid #fff; outline-offset:8px}
 .cf-side{display:grid; gap:10px}
@@ -596,9 +604,20 @@ form.cf::before{content:""; position:absolute; left:0; right:0; top:0; height:6p
 @media (max-width:899px){.mbar{display:grid} body{padding-bottom:76px} .hdr{backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(4,4,4,.96)}}
 .toast{position:fixed; left:50%; bottom:96px; z-index:400; transform:translate(-50%, 20px); opacity:0; pointer-events:none; background:var(--red); color:var(--on-red); padding:12px 18px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; transition:opacity .25s, transform .25s; max-width:calc(100vw - 32px); text-align:center}
 .toast.show{opacity:1; transform:translate(-50%,0)}
+.mpop{position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.78); opacity:0; visibility:hidden; transition:opacity .2s, visibility .2s}
+.mpop.show{opacity:1; visibility:visible}
+.mpop-box{position:relative; width:min(420px,100%); background:#101010; border:1px solid var(--red); box-shadow:0 0 40px var(--glow); padding:32px 24px 24px; text-align:center; display:grid; gap:14px; justify-items:center}
+.mpop-box::before{content:""; position:absolute; left:0; right:0; top:0; height:6px; background:repeating-linear-gradient(-45deg, var(--red) 0 10px, #101010 10px 20px)}
+.mpop-ok{width:56px; height:56px; border-radius:50%; background:var(--red); color:var(--on-red); display:grid; place-items:center}
+.mpop-box h3{font-family:var(--disp); font-style:italic; font-weight:800; text-transform:uppercase; font-size:30px; line-height:1; margin:0; color:#fff}
+.mpop-box p{margin:0; font-size:18px; line-height:1.4; color:var(--text)}
+.mpop-box p b{color:#fff}
+.mpop-box small{font-size:13px; color:var(--dim)}
+.mpop-box .btn{width:100%}
+.mpop-x{position:absolute; top:12px; right:12px; width:36px; height:36px; background:none; border:0; color:var(--muted); font-size:24px; cursor:pointer; line-height:1}
 
 @media (prefers-reduced-motion: reduce){
-  *:not(.tape-track),*::before,*::after{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important}
+  *:not(.tape-track):not(.ignite),*:not(.ignite)::before,*:not(.ignite)::after{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important}
   .rv{opacity:1; transform:none}
   .streaks{display:none}
 }
@@ -1296,7 +1315,7 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
           <a class="ignite" id="sendMs" href="https://m.me/carcareconversions" target="_blank" rel="noopener" aria-label="Copy your message and open Messenger (opens in a new tab)"><span><i style="font-style:normal">Engine start</i><b>Messenger</b><i style="font-style:normal">Push to send</i></span></a>
           <div class="cf-side">
             <button class="btn btn-o" type="button" id="sendWa">Or send on WhatsApp</button>
-            <p class="note">Nothing is stored. Messenger can't pre-fill text, so your message is copied for you to paste. WhatsApp opens with it filled in.</p>
+            <p class="note">Tap the round button to send on Messenger. Your message is copied for you, so just paste and send. WhatsApp opens with it filled in. Nothing is stored.</p>
           </div>
         </div>
       </form>
@@ -1331,6 +1350,16 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
   <a class="btn btn-p" href="https://m.me/carcareconversions" target="_blank" rel="noopener">Messenger</a>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="mpop" id="mpop" role="dialog" aria-modal="true" aria-labelledby="mpopT">
+  <div class="mpop-box">
+    <button class="mpop-x" type="button" id="mpopX" aria-label="Close">&times;</button>
+    <span class="mpop-ok" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span>
+    <h3 id="mpopT">Message copied!</h3>
+    <p id="mpopP">Opening Messenger now.<br>In the chat, just tap <b>Paste</b>, then <b>Send</b>.</p>
+    <a class="btn btn-p" id="mpopGo" href="https://m.me/carcareconversions" target="_blank" rel="noopener">Open Messenger<span class="sr-only"> (opens in a new tab)</span></a>
+    <small>If your message is already in the chat box, just tap Send.</small>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1730,9 +1759,23 @@ h2{font-size:clamp(34px, 5vw, 88px); line-height:.94}
     if (!ok && navigator.clipboard && window.isSecureContext) { try { navigator.clipboard.writeText(text).catch(function(){}); ok = true; } catch(e) {} }
     return ok;
   }
+  var MS = 'https://m.me/carcareconversions', mpop = $('#mpop'), mpopGo = $('#mpopGo'), mt, lastFocus;
+  function closePop(){ clearTimeout(mt); mpop.classList.remove('show'); if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); }
+  $('#mpopX').addEventListener('click', closePop);
+  mpop.addEventListener('click', function(e){ if (e.target === mpop) closePop(); });
+  mpopGo.addEventListener('click', function(){ clearTimeout(mt); setTimeout(closePop, 400); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && mpop.classList.contains('show')) closePop(); });
   $('#sendMs').addEventListener('click', function(e){
-    if (!check()) { e.preventDefault(); return; }
-    say(copyNow(buildMsg()) ? 'Message copied. Paste it in Messenger.' : 'Opening Messenger. Please type your message there.');
+    e.preventDefault();
+    if (!check()) return;
+    var text = buildMsg(), copied = copyNow(text);
+    var url = MS + '?text=' + encodeURIComponent(text);   /* pre-fills the chat box where Messenger supports it */
+    mpopGo.href = url;
+    $('#mpopT').textContent = copied ? 'Message copied!' : 'Opening Messenger';
+    $('#mpopP').innerHTML = copied ? 'Opening Messenger now.<br>In the chat, just tap <b>Paste</b>, then <b>Send</b>.' : 'Opening Messenger now.<br>Please type your message in the chat, then tap <b>Send</b>.';
+    lastFocus = this; mpop.classList.add('show'); mpopGo.focus({preventScroll:true});
+    clearTimeout(mt);
+    mt = setTimeout(function(){ window.open(url, '_blank', 'noopener'); }, 1400);   /* if the browser blocks this, the Open Messenger button in the popup still works */
   });
   $('#yr').textContent = new Date().getFullYear();
 })();
